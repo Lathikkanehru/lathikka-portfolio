@@ -656,6 +656,33 @@
           </article>
         </div>
 
+        <form class="contact-form reveal" id="contactForm">
+          <div class="contact-form-heading">
+            <h3>Send a message</h3>
+            <p>Share a little about what you have in mind, and I’ll get back to you.</p>
+          </div>
+          <div class="contact-form-grid">
+            <div class="form-field">
+              <label for="contactName">Name</label>
+              <input id="contactName" name="name" type="text" autocomplete="name" maxlength="100" required />
+            </div>
+            <div class="form-field">
+              <label for="contactEmail">Email</label>
+              <input id="contactEmail" name="email" type="email" autocomplete="email" maxlength="254" required />
+            </div>
+            <div class="form-field form-field-message">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="message" rows="5" maxlength="5000" required></textarea>
+            </div>
+          </div>
+          <div class="contact-form-footer">
+            <p class="form-status" id="contactFormStatus" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary" id="contactSubmit">
+              <span>Send Message</span>
+            </button>
+          </div>
+        </form>
+
         <div class="resume-banner reveal">
           <div>
             <h3>Looking for a printable summary?</h3>
