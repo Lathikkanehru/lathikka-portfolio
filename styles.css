@@ -1568,6 +1568,100 @@ ol {
   border-bottom-color: var(--gold-500);
 }
 
+.contact-form {
+  margin-top: 32px;
+  padding: 32px;
+  background: var(--lavender-50);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.contact-form-heading h3 {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.contact-form-heading p {
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.contact-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.form-field label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  color: var(--text-primary);
+  background: var(--white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.form-field textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: 2px solid var(--lavender-600);
+  outline-offset: 2px;
+  border-color: var(--lavender-600);
+}
+
+.form-field-message {
+  grid-column: 1 / -1;
+}
+
+.contact-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.form-status {
+  min-height: 1.5em;
+  color: var(--lavender-700);
+  font-size: 0.88rem;
+}
+
+.form-status.is-error {
+  color: #A12B36;
+}
+
+.contact-form button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
 .resume-banner {
   margin-top: 32px;
   background: var(--navy-900);
@@ -1893,6 +1987,23 @@ ol {
     flex-direction: column;
     align-items: flex-start;
     padding: 26px 24px;
+  }
+
+  .contact-form {
+    padding: 24px 20px;
+  }
+
+  .contact-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-field-message {
+    grid-column: auto;
+  }
+
+  .contact-form-footer {
+    align-items: stretch;
+    flex-direction: column;
   }
 
   .footer-bottom {

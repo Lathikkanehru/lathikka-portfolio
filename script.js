@@ -343,4 +343,55 @@ document.addEventListener('DOMContentLoaded', () => {
       setMobileMenuOpen(false);
     });
   });
+
+  /* ------------------------------------------------------------------------
+     Contact Form Submission
+     ------------------------------------------------------------------------ */
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    const formStatus = document.getElementById('contactFormStatus');
+    const submitButton = document.getElementById('contactSubmit');
+
+    contactForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!contactForm.reportValidity()) return;
+
+      formStatus.textContent = '';
+      formStatus.classList.remove('is-error');
+      submitButton.disabled = true;
+
+      const formData = new FormData(contactForm);
+      const submission = {
+        name: formData.get('name').trim(),
+        email: formData.get('email').trim(),
+        message: formData.get('message').trim()
+      };
+
+      try {
+        const response = await fetch('/.netlify/functions/contact-submissions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(submission)
+        });
+        let result = {};
+        try {
+          result = await response.json();
+        } catch {
+          result = {};
+        }
+
+        if (!response.ok) {
+          throw new Error(result.message || 'Your message could not be sent. Please try again.');
+        }
+
+        contactForm.reset();
+        formStatus.textContent = 'Thanks for reaching out. Your message has been sent successfully.';
+      } catch (error) {
+        formStatus.textContent = error.message || 'Unable to send your message. Please try again.';
+        formStatus.classList.add('is-error');
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+  }
 });
